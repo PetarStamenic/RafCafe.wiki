@@ -136,7 +136,7 @@ BRK       ->> NS      : consume → send confirmation\n(email/push)
 
 ## Cancel Order — Sequence Flow
 
-` ``plantuml
+```plantuml
 @startuml CancelOrderFlow
 title Cancel Order — Sequence Flow
 skinparam backgroundColor #FAFAFA
