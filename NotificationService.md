@@ -1,4 +1,4 @@
-# # Notifications Service
+# Notifications Service
 
 ```plantuml
 @startuml NotificationsService
@@ -87,13 +87,12 @@ note right of Retry
   Dead-letter queue on exhaust
 end note
 @enduml
-` ``
+```
 
 ---
 
 ## Notification — Processing Sequence
-
-` ``plantuml
+```plantuml
 @startuml NotificationProcessingFlow
 title Notification — Processing Sequence
 skinparam backgroundColor #FAFAFA
@@ -138,13 +137,12 @@ alt SMTP failure
   end note
 end
 @enduml
-` ``
+```
 
 ---
 
 ## Archival & Deletion — Scheduled Flow
-
-` ``plantuml
+```plantuml
 @startuml ArchivalFlow
 title Notification Archival & Deletion — Scheduled Flow
 skinparam backgroundColor #FAFAFA
@@ -176,13 +174,12 @@ loop for each notification type
   end
 end
 @enduml
-` ``
+```
 
 ---
 
 ## State Machine — Notification
-
-` ``plantuml
+```plantuml
 @startuml NotificationStates
 title Notification — State Machine
 skinparam backgroundColor #FAFAFA
@@ -214,13 +211,12 @@ note right of ARCHIVED
   Not in hot DB
 end note
 @enduml
-` ``
+```
 
 ---
 
 ## Template Management — Component Detail
-
-` ``plantuml
+```plantuml
 @startuml TemplateManagement
 title Template Management — Component Detail
 skinparam backgroundColor #FAFAFA
@@ -266,5 +262,4 @@ note bottom of TE
   {{loyaltyPoints}}
 end note
 @enduml
-` ``
 ```
