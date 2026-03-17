@@ -97,7 +97,7 @@ OrderSvc --> AuthService: fetch loyalty points
 
 ## Place Order — Sequence Flow
 
-` ``plantuml
+```plantuml
 @startuml PlaceOrderFlow
 title Place Order — Sequence Flow
 skinparam backgroundColor #FAFAFA
@@ -165,13 +165,13 @@ else status != COMPLETED
   BRK   ->> NS  : consume → notify customer
 end
 @enduml
-` ``
+```
 
 ---
 
 ## State Machine — Menu Item
 
-` ``plantuml
+```plantuml
 @startuml MenuItemStates
 title Menu Item — State Machine
 skinparam backgroundColor #FAFAFA
@@ -202,13 +202,13 @@ note right of HIDDEN
   still editable by managers
 end note
 @enduml
-` ``
+```
 
 ---
 
 ## State Machine — Order
 
-` ``plantuml
+```plantuml
 @startuml OrderStates
 title Order — State Machine
 skinparam backgroundColor #FAFAFA
@@ -235,6 +235,6 @@ note right of CANCELLED
   are refunded on cancel
 end note
 @enduml
-` ``
+```
 
 
