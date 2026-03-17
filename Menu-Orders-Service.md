@@ -1,5 +1,5 @@
 # Menu Orders Service
-` ``plantuml
+```plantuml
 @startuml MenuAndOrderServices
 skinparam backgroundColor #FAFAFA
 skinparam defaultFontName Arial
@@ -91,7 +91,7 @@ Manager --> OrderAPI    : view / edit / cancel order
 OrderSvc --> MenuSvc    : validate item & stock
 OrderSvc --> AuthService: fetch loyalty points
 @enduml
-` ``
+```
 
 ---
 
