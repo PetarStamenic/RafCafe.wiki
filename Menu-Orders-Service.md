@@ -130,7 +130,7 @@ API      --> Customer : order confirmed
 OS        ->> BRK     : publish OrderPlaced event
 BRK       ->> NS      : consume → send confirmation\n(email/push)
 @enduml
-` ``
+```
 
 ---
 
