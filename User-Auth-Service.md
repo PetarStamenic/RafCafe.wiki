@@ -2,7 +2,8 @@
 
 ## PlantUML source
 
-```@startuml
+```plantuml
+@startuml
 title Issue 1 - User/Auth Service (Auth & Profile)
 
 actor Customer
