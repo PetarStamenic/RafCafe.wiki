@@ -46,3 +46,71 @@ end note
 
 @enduml
 ```
+## User Registration Process Sequence Diagram
+
+```
+@startuml
+title User Registration Process
+
+actor User
+participant "Frontend App" as FE
+participant "AuthController" as AC
+participant "UserService" as US
+database "UserRepository" as UR
+queue "Message Broker" as MQ
+participant "Notification Service" as NS
+participant "SMTP Provider" as SMTP
+
+User -> FE : Fill registration form
+FE -> AC : POST /auth/register\n(name, email, password, role)
+
+AC -> US : registerUser(data)
+US -> US : Validate input and role
+US -> US : Hash password
+US -> UR : Save user as inactive
+UR --> US : User saved
+
+US -> MQ : Publish UserRegistered event
+US --> AC : Registration successful
+AC --> FE : 201 Created
+FE --> User : Show success message
+
+MQ -> NS : UserRegistered event
+NS -> NS : Prepare activation email
+NS -> SMTP : Send activation email
+SMTP --> NS : Email accepted
+
+@enduml
+```
+## User State Diagram 
+```
+@startuml
+title User State Diagram
+
+[*] --> Unregistered
+
+Unregistered --> RegisteredInactive : register
+RegisteredInactive --> Active : activate account
+RegisteredInactive --> Deleted : delete account
+
+Active --> Active : login / edit profile / update loyalty points
+Active --> Banned : admin bans user
+Active --> Deleted : delete account
+
+Banned --> Deleted : delete account
+
+note right of Active
+User can:
+- log in
+- edit profile
+- use the system
+end note
+
+note right of RegisteredInactive
+User is registered
+but has not activated
+the account yet
+end note
+
+@enduml
+```
