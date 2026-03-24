@@ -48,7 +48,7 @@ end note
 ```
 ## User Registration Process Sequence Diagram
 
-```
+```plantuml
 @startuml
 title User Registration Process
 
@@ -83,7 +83,8 @@ SMTP --> NS : Email accepted
 @enduml
 ```
 ## User State Diagram 
-```
+
+```plantuml
 @startuml
 title User State Diagram
 
